@@ -1,0 +1,13 @@
+<p class="name">{{name | uppercase | reverse}}</p>
+<p>{{today | date:'hh:mm:ss'}}</p>
+<p>{{today | date:'dd/MM/yyyy'}}</p>
+<p>{{today | date:'fullDate'}}</p>
+<p>{{today | date:'shortDate'}}</p>
+<p>{{today | date:'longDate'}}</p>
+<p>{{today | date:'short'}}</p>
+<p>{{value | number:'1.1-2' | percent}}</p>
+
+<h3>Pipe example for USD to INR</h3>
+<label for="usdInput">Amount in USD ($): </label>
+<p>USD: <input type='number' [(ngModel)]="USDFromUser" placeholder="Enter USD amount" /> </p>
+<p>INR: {{USDFromUser | usdtoinrpipe:92.9805 | currency:'INR':'symbol':'1.2-2':'en-IN'}}</p>

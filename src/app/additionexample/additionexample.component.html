@@ -1,0 +1,12 @@
+<p>additionexample works!</p>
+<form [formGroup]="form" (ngSubmit)="calculate()">
+
+    <input type="number" formControlName="num1" placeholder="Enter First number" />
+    <br/>
+    <input type="number" formControlName="num2" placeholder="Enter Second number" />
+    <br/>
+    <button type="submit" [disabled]="form.invalid">Addition</button>
+
+</form>
+
+<p>Result: {{ result }}</p>

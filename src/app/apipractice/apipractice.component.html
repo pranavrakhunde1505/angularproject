@@ -1,0 +1,26 @@
+<p>apipractice works!</p>
+<h3>Response Data:</h3>
+<input type="text" placeholder="Enter Id" [(ngModel)]="id" name="id"/>
+<input type="text" placeholder="Enter Name" [(ngModel)]="name" name="name"/>
+<input type="text" placeholder="Enter Email" [(ngModel)]="email" name="email"/>
+<input type="text" placeholder="Enter Address" [(ngModel)]="address" name="address"/>
+<br/><br/>
+<button (click)="createProduct()">Create Product</button>
+<br/><br/>
+<button (click)="updateProduct()">Update Product</button>
+<br/><br/>
+<button (click)="deleteProduct(id)">Delete Product</button>
+<br/>
+<button (click)="getUserDetails()">Get All Products</button>
+
+<table>
+    <tr><th>Id</th><th>Name</th><th>Email</th><th>Address</th></tr>
+    <tr *ngFor="let item of responseData">
+        <td>{{item.id}}</td>
+        <td>{{item.name}}</td>
+        <td>{{item.email}}</td>
+        <td>{{item.address}}</td>
+        <td><button (click)="findProduct(item.id)">Find Product</button></td>
+        <td><button (click)="deleteProduct(item.id)">Delete Product</button></td>
+    </tr>
+</table>

@@ -1,0 +1,33 @@
+<p *ngIf="isLoggedIn">User is logged in</p>
+<p *ngIf="!isLoggedIn">User is Not logged in</p>
+
+<button (click)="toggleLoginStatus()">Toggle Login Status</button>
+
+<p>example for ngFor</p>
+
+<ul>
+    <li *ngFor="let item of courses, index as i">
+        {{ i + 1 }}.    
+        {{ item }}
+    </li>
+</ul>
+
+<br/>
+<p>example for ngSwitch </p>
+
+<button (click)="changeRole('admin')">Admin</button>
+<button (click)="changeRole('user')">User</button>
+<button (click)="changeRole('guest')">Guest</button>
+
+<div [ngSwitch]="role">
+    <div *ngSwitchCase="'admin'">
+    <p>Welcome to admin dashboard</p>
+    </div>
+    <div *ngSwitchCase="'user'">
+    <p>Welcome to user dashboard</p>
+    </div>
+    <div *ngSwitchDefault>
+    <p>Welcome to guest dashboard</p>
+    </div>
+
+</div>

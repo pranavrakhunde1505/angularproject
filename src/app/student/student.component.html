@@ -1,0 +1,43 @@
+<p>Student Registration Form</p>
+
+<form #studentForm="ngForm" (ngSubmit)="onSubmit(studentForm)" novalidate>
+
+    <div>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" [(ngModel)]="student.name" required />
+    </div>
+    <label>Gender:</label><br/>
+    <input type="radio" name="gender" value="Male" [(ngModel)]="student.gender" /> Male
+    <input type="radio" name="gender" value="Female" [(ngModel)]="student.gender" /> Female
+    <br/><br/>
+    
+    <label>
+        <input type="checkbox" name="isActive" [(ngModel)]="student.isActive" /> Active Student
+    </label>
+    <br/><br/>
+
+    <label>Course:</label>
+    <select name="course" [(ngModel)]="student.course" required>
+        <option value="">Select a course</option>
+        <option value="Angular">Angular</option>
+        <option value="React">React</option>
+        <option value="Java">Java</option>
+    </select>
+    <br/><br/>
+
+    <label>Skills:</label><br/>
+    <select name="skills" [(ngModel)]="student.skills" multiple size="4">
+        <option value="C">C</option>
+        <option value="HTML">HTML</option>
+        <option value="CSS">CSS</option>
+        <option value="JavaScript">JavaScript</option>
+    </select>
+    <br/><br/>
+
+    <button type="submit" [disabled]="!studentForm.form.valid">Submit</button>
+
+</form>
+
+<h3>Form output</h3>
+<pre>{{ student.name }} - {{ student.gender }} - {{ student.isActive }} - {{ student.course }} - {{ student.skills }}</pre>
+

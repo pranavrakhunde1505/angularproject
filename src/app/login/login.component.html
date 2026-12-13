@@ -1,0 +1,12 @@
+<p>login works!</p>
+<div style="width:300px"> 
+
+    <label>Username: </label>
+    <input type="text" [(ngModel)]="username" placeholder="Enter username"/>
+    <br><br>
+    <label>Password: </label>
+    <input type="password" [(ngModel)]="password" placeholder="Enter password"/>
+    <br><br>
+    <button (click)="Verifylogin()">Login</button>
+    <p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
+</div>
